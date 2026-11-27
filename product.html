@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Луксозен калъф с MagSafe за Samsung S24 Plus – Концепция</title>
+<style>
+:root{
+  --blue:#2a5aa8; --blue-d:#1e4585; --blue-l:#eaf1fb;
+  --ink:#0f172a; --muted:#5b6678; --line:#e7ebf2; --bg:#fff; --soft:#f6f8fc;
+  --green:#16a34a; --radius:18px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  --shadow-h:0 2px 4px rgba(15,23,42,.06),0 16px 36px rgba(42,90,168,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+svg{display:block}
+
+.concept{background:var(--ink);color:#cbd5e1;font-size:12.5px;text-align:center;padding:7px 12px}
+.concept b{color:#fff}
+.announce{background:var(--blue);color:#fff;font-size:13.5px}
+.announce .wrap{display:flex;justify-content:center;align-items:center;height:40px}
+.announce .mid{font-weight:600;display:flex;align-items:center;gap:8px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.4px}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),#4c82d6);display:grid;place-items:center;box-shadow:0 6px 14px rgba(42,90,168,.35)}
+.logo i svg{width:22px;height:22px}
+.logo span{color:var(--blue)}
+.search{flex:1;max-width:480px;position:relative}
+.search input{width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);padding:0 20px 0 46px;font:inherit;font-size:14.5px;outline:0;transition:.2s}
+.search input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px var(--blue-l)}
+.search svg{position:absolute;left:16px;top:13px;width:20px;height:20px;color:var(--muted)}
+.actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;color:var(--ink);font-weight:600;font-size:14px;transition:.2s}
+.icon-btn:hover{background:var(--blue-l);color:var(--blue)}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;left:28px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+
+.crumbs{font-size:13.5px;color:var(--muted);padding:22px 0 8px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--blue)}
+.crumbs b{color:var(--ink);font-weight:600}
+
+/* product layout */
+.product{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;padding:12px 0 0}
+.gallery{position:sticky;top:104px;align-self:start}
+.main-img{position:relative;aspect-ratio:1/1;border-radius:26px;background:linear-gradient(160deg,#f6f8fc,#e6edf8);display:grid;place-items:center;overflow:hidden}
+.main-img svg.big{width:44%;height:auto;filter:drop-shadow(0 24px 24px rgba(15,23,42,.24));transition:.4s}
+.main-img:hover svg.big{transform:scale(1.05) rotate(-2deg)}
+.main-img .tag{position:absolute;top:18px;left:18px;background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.main-img .fav{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;color:#64748b}
+.main-img .fav:hover{color:#e11d48}
+.main-img .fav svg{width:20px;height:20px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.thumb{aspect-ratio:1/1;border-radius:16px;background:linear-gradient(160deg,#f6f8fc,#e6edf8);border:2px solid transparent;display:grid;place-items:center;transition:.2s}
+.thumb:hover{border-color:#c7d6ee}
+.thumb.on{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-l)}
+.thumb svg{width:34%;height:auto}
+
+.info .brandline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px}
+.stock{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:700}
+.stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #dcfce7}
+h1{font-size:clamp(26px,3.2vw,38px);letter-spacing:-1px;line-height:1.12;margin:12px 0 14px;font-weight:800}
+.price-box{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.price{font-size:38px;font-weight:800;letter-spacing:-1px;color:var(--blue)}
+.price-box small{color:var(--muted);font-size:13.5px}
+.short{color:var(--muted);font-size:15.5px;margin:12px 0 22px}
+.compat{display:flex;gap:12px;align-items:center;background:var(--blue-l);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-bottom:24px}
+.compat svg{width:22px;height:22px;color:var(--blue);flex:none}
+.opt-label{font-size:13.5px;font-weight:700;margin-bottom:10px;display:flex;gap:8px}
+.opt-label span{font-weight:500;color:var(--muted)}
+.colors{display:flex;gap:12px;margin-bottom:24px}
+.sw{width:40px;height:40px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 0 0 3px #fff,0 0 0 4.5px var(--line);transition:.2s}
+.sw:hover{transform:scale(1.08)}
+.sw.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 0 0 3px #fff,0 0 0 5px var(--blue)}
+
+.buy{display:flex;gap:12px;margin-bottom:12px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;height:56px;background:#fff}
+.qty button{width:46px;height:100%;background:transparent;font-size:20px;color:var(--muted)}
+.qty button:hover{color:var(--blue)}
+.qty b{min-width:30px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:14px;font-weight:700;font-size:15.5px;transition:.2s}
+.btn.primary{background:var(--blue);color:#fff;flex:1;box-shadow:0 10px 22px rgba(42,90,168,.3)}
+.btn.primary:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff;width:100%}
+.btn.dark:hover{background:#1e293b;transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+
+.perks{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.perk{display:flex;gap:14px;align-items:center;padding:16px 18px;font-size:14px}
+.perk+.perk{border-top:1px solid var(--line)}
+.perk i{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.perk i svg{width:20px;height:20px}
+.perk b{display:block}
+.perk span{color:var(--muted);font-size:13px}
+
+.features{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.f svg{width:20px;height:20px;color:var(--green);flex:none;margin-top:2px}
+
+/* tabs */
+.tabs-sec{margin-top:72px}
+.tab-nav{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab-nav button{background:transparent;padding:16px 22px;font-weight:700;font-size:15px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab-nav button.on{color:var(--blue);border-color:var(--blue)}
+.panel{display:none;padding:32px 0;max-width:820px;font-size:15.5px;color:#334155}
+.panel.on{display:block}
+.panel h3{font-size:20px;color:var(--ink);margin:0 0 10px;letter-spacing:-.3px}
+.panel p+h3{margin-top:26px}
+.panel ul{margin:8px 0 0 20px}
+.panel li{margin:6px 0}
+table{width:100%;border-collapse:collapse}
+td{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+td:first-child{color:var(--muted);width:40%}
+td:last-child{font-weight:600;color:var(--ink)}
+.empty{background:var(--soft);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+
+/* related */
+section.rel{margin-top:64px}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.8px;margin-bottom:24px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s}
+.card:hover{box-shadow:var(--shadow-h);transform:translateY(-5px);border-color:transparent}
+.card .img{aspect-ratio:1/1;background:linear-gradient(160deg,#f6f8fc,#e9eff9);display:grid;place-items:center}
+.card .img svg{width:44%;height:auto;filter:drop-shadow(0 12px 12px rgba(15,23,42,.2))}
+.card .body{padding:14px 16px 16px}
+.card small{color:var(--muted);font-size:12.5px}
+.card h3{font-size:15px;line-height:1.3;margin:2px 0 8px}
+.card .p{font-weight:800;font-size:18px}
+
+footer{margin-top:72px;border-top:1px solid var(--line);background:var(--soft);text-align:center;color:#94a3b8;font-size:13px;padding:26px 20px}
+
+/* sticky mobile bar */
+.sticky{display:none}
+
+@media(max-width:1000px){
+  .product{grid-template-columns:1fr;gap:28px}
+  .gallery{position:static}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .head{height:66px;gap:12px}
+  .search{display:none}
+  .icon-btn span{display:none}
+  .logo{font-size:18px}
+  .features{grid-template-columns:1fr}
+  .price{font-size:32px}
+  .buy .btn.primary{padding:0 16px}
+  .grid{gap:12px}
+  body{padding-bottom:84px}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:12px 16px;gap:14px;align-items:center;box-shadow:0 -8px 24px rgba(15,23,42,.08)}
+  .sticky .sp{font-size:20px;font-weight:800;color:var(--blue);white-space:nowrap}
+  .sticky .btn{height:50px;flex:1}
+}
+
+.cats{border-top:1px solid var(--line)}
+.cats .wrap{display:flex;gap:6px;height:50px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.cats a{white-space:nowrap;font-size:14px;font-weight:600;color:#334155;padding:8px 14px;border-radius:999px;transition:.2s}
+.cats a:hover{background:var(--blue-l);color:var(--blue)}
+.cats a.on{background:var(--blue);color:#fff}
+.cats a.hot{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <symbol id="case" viewBox="0 0 200 360">
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="var(--c,#2a5aa8)"/>
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="url(#shine)"/>
+    <rect x="26" y="26" width="66" height="88" rx="22" fill="#0b1220" opacity=".88"/>
+    <circle cx="48" cy="50" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="48" cy="90" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="74" cy="70" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="78" cy="38" r="3.5" fill="#fde68a"/>
+    <circle cx="100" cy="218" r="46" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6"/>
+    <rect x="93" y="258" width="14" height="22" rx="7" fill="#fff" fill-opacity=".6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-.01M18 19a2 2 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 8h11a5 5 0 0 1 0 10H8M4 8l4-4M4 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="concept"><b>Концепция за дизайн</b> · Примерна страница с временно име и илюстративни изображения – не е реален магазин</div>
+<div class="announce"><div class="wrap"><div class="mid"><svg width="18" height="18"><use href="#i-truck"/></svg> Безплатна доставка при поръчка над 35 €</div></div></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="home.html"><i><svg><use href="#i-bolt" style="color:#fff"/>GSM-cases.com
+    <label class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Търси калъф, зарядно, слушалки..."></label>
+    <div class="actions">
+      <a class="icon-btn" href="#"><svg><use href="#i-phone"/></svg><span>0888 000 000</span></a>
+      <a class="icon-btn" href="#"><svg><use href="#i-user"/></svg><span>Вход</span></a>
+      <a class="icon-btn" href="cart.html"><svg><use href="#i-bag"/></svg><b class="badge" id="cartCount">0</b><span>Количка</span></a>
+    </div>
+  </div>
+  <div class="cats"><div class="wrap"><a href="iphone.html">iPhone</a><a class="on" href="samsung.html">Samsung</a><a href="xiaomi.html">Xiaomi</a><a href="huawei.html">Huawei</a><a href="honor.html">Honor</a><a href="nokia.html">Nokia</a><a href="motorola.html">Motorola</a><a class="hot" href="servis.html">Сервиз за телефони</a></div></div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs"><a href="home.html">Начало</a>/<a href="samsung.html">Калъфи</a>/<a href="samsung.html">Samsung</a>/<b>Samsung S24 Plus</b></nav>
+
+  <div class="product">
+    <!-- GALLERY -->
+    <div class="gallery">
+      <div class="main-img">
+        <span class="tag">В наличност</span>
+        <button class="fav" aria-label="Любими"><svg><use href="#i-heart"/></svg></button>
+        <svg class="big" id="mainCase" viewBox="0 0 200 360" style="--c:#111827"><use href="#case"/></svg>
+      </div>
+      <div class="thumbs" id="thumbs">
+        <button class="thumb on" data-c="#111827" aria-label="Черен"><svg viewBox="0 0 200 360" style="--c:#111827"><use href="#case"/></svg></button>
+        <button class="thumb" data-c="#f4b6c2" aria-label="Розов"><svg viewBox="0 0 200 360" style="--c:#f4b6c2"><use href="#case"/></svg></button>
+        <button class="thumb" data-c="#a7c7e7" aria-label="Светлосин"><svg viewBox="0 0 200 360" style="--c:#a7c7e7"><use href="#case"/></svg></button>
+        <button class="thumb" data-c="#2a5aa8" aria-label="Син"><svg viewBox="0 0 200 360" style="--c:#2a5aa8"><use href="#case"/></svg></button>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="info">
+      <div class="brandline"><span class="stock">В наличност</span><span>·</span><span>Код: CASE-S24P-MS</span></div>
+      <h1>Луксозен калъф с MagSafe за Samsung S24 Plus</h1>
+      <div class="price-box"><div class="price">10.00 €</div><small>с ДДС</small></div>
+      <p class="short">Матов, устойчив калъф с вграден магнитен пръстен за безжични зарядни и аксесоари тип MagSafe. Тънък профил и сигурна защита за камерите и ръбовете.</p>
+
+      <div class="compat"><svg><use href="#i-check"/></svg><div><b>Подходящ за:</b> Samsung Galaxy S24 Plus</div></div>
+
+      <div class="opt-label">Цвят: <span id="colorName">Черен</span></div>
+      <div class="colors" id="colors">
+        <button class="sw on" data-c="#111827" data-n="Черен" style="background:#111827" aria-label="Черен"></button>
+        <button class="sw" data-c="#f4b6c2" data-n="Розов" style="background:#f4b6c2" aria-label="Розов"></button>
+        <button class="sw" data-c="#a7c7e7" data-n="Светлосин" style="background:#a7c7e7" aria-label="Светлосин"></button>
+        <button class="sw" data-c="#2a5aa8" data-n="Син" style="background:#2a5aa8" aria-label="Син"></button>
+      </div>
+
+      <div class="buy">
+        <div class="qty"><button id="minus" aria-label="Намали">−</button><b id="q">1</b><button id="plus" aria-label="Увеличи">+</button></div>
+        <button class="btn primary" id="add"><svg><use href="#i-bag"/></svg>Добави в количката</button>
+      </div>
+      <button class="btn dark"><svg><use href="#i-flash"/></svg>Купи с едно кликване</button>
+
+      <div class="perks">
+        <div class="perk"><i><svg><use href="#i-truck"/></svg></i><div><b>Безплатна доставка над 35 €</b><span>Изпращаме бързо до адрес или офис на куриер</span></div></div>
+        <div class="perk"><i><svg><use href="#i-return"/></svg></i><div><b>Лесно връщане</b><span>Ако не е подходящ, ще намерим решение</span></div></div>
+        <div class="perk"><i><svg><use href="#i-phone"/></svg></i><div><b>Нужна ти е помощ?</b><span>Обади ни се и ще те съветваме по модел</span></div></div>
+      </div>
+
+      <div class="features">
+        <div class="f"><svg><use href="#i-check"/></svg>Вграден магнитен пръстен</div>
+        <div class="f"><svg><use href="#i-check"/></svg>Матова, приятна на допир повърхност</div>
+        <div class="f"><svg><use href="#i-check"/></svg>Защита за камерите и ръбовете</div>
+        <div class="f"><svg><use href="#i-check"/></svg>Точни изрези за бутони и портове</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-sec">
+    <div class="tab-nav" id="tabnav">
+      <button class="on" data-t="p1">Описание</button>
+      <button data-t="p2">Характеристики</button>
+      <button data-t="p3">Доставка и връщане</button>
+      <button data-t="p4">Отзиви (0)</button>
+    </div>
+    <div class="panel on" id="p1">
+      <h3>Стил и защита в един аксесоар</h3>
+      <p>Този калъф е създаден за Samsung Galaxy S24 Plus и съчетава елегантен матов вид със здрава защита. Рамката около камерите е леко повдигната, така че обективите не докосват повърхността, когато оставиш телефона на масата.</p>
+      <h3>Съвместим с магнитни аксесоари</h3>
+      <p>Вграденият магнитен пръстен позволява закрепване към магнитни стойки, автомобилни държачи и безжични зарядни, съвместими с MagSafe.</p>
+      <h3>Какво получаваш</h3>
+      <ul>
+        <li>1 бр. калъф за Samsung Galaxy S24 Plus</li>
+        <li>Точни изрези за бутони, микрофон и порт за зареждане</li>
+        <li>Тънък профил, който не добавя излишен обем</li>
+      </ul>
+    </div>
+    <div class="panel" id="p2">
+      <table>
+        <tr><td>Модел</td><td>Samsung Galaxy S24 Plus</td></tr>
+        <tr><td>Тип</td><td>Гръб / кейс с магнитен пръстен</td></tr>
+        <tr><td>Повърхност</td><td>Матова</td></tr>
+        <tr><td>Съвместимост</td><td>MagSafe аксесоари и зарядни</td></tr>
+        <tr><td>Налични цветове</td><td>Черен, розов, светлосин, син</td></tr>
+      </table>
+    </div>
+    <div class="panel" id="p3">
+      <h3>Доставка</h3>
+      <p>Безплатна доставка при поръчка над 35 €. За по-малки поръчки цената се изчислява при финализиране.</p>
+      <h3>Връщане</h3>
+      <p>Ако калъфът не е подходящ за твоя телефон, свържи се с нас и ще намерим решение.</p>
+    </div>
+    <div class="panel" id="p4">
+      <div class="empty">Все още няма отзиви за този продукт. Бъди първият, който ще сподели мнение.</div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <section class="rel">
+    <h2>Може да ти хареса още</h2>
+    <div class="grid">
+      <a class="card" href="#"><div class="img"><svg viewBox="0 0 200 360" style="--c:#cfd8e6"><use href="#case"/></svg></div><div class="body"><small>Samsung S24 Plus</small><h3>Кейс с MagSafe – прозрачен</h3><div class="p">12.00 €</div></div></a>
+      <a class="card" href="#"><div class="img"><svg viewBox="0 0 200 360" style="--c:#1e3a5f"><use href="#case"/></svg></div><div class="body"><small>Samsung S24 Plus</small><h3>Кожен калъф тип книга</h3><div class="p">10.00 €</div></div></a>
+      <a class="card" href="#"><div class="img"><svg viewBox="0 0 200 360" style="--c:#f4b6c2"><use href="#case"/></svg></div><div class="body"><small>Samsung S24 Plus</small><h3>Луксозен калъф – розов</h3><div class="p">10.00 €</div></div></a>
+      <a class="card" href="#"><div class="img"><svg viewBox="0 0 200 360" style="--c:#2a5aa8"><use href="#case"/></svg></div><div class="body"><small>Samsung S24 Plus</small><h3>Силиконов калъф – син</h3><div class="p">7.00 €</div></div></a>
+    </div>
+  </section>
+</main>
+
+<footer>© Концепция за дизайн · Временно име и данни за контакт · <a href="home.html" style="color:var(--blue)">Към началната страница</a></footer>
+
+<!-- mobile sticky buy bar -->
+<div class="sticky"><div class="sp">10.00 €</div><button class="btn primary" id="add2"><svg><use href="#i-bag"/></svg>Добави</button></div>
+
+<script>
+(function(){
+  var main=document.getElementById('mainCase'), nameEl=document.getElementById('colorName');
+  function setColor(c,n){
+    main.style.setProperty('--c',c);
+    if(n) nameEl.textContent=n;
+    document.querySelectorAll('.sw').forEach(function(s){s.classList.toggle('on',s.dataset.c===c)});
+    document.querySelectorAll('.thumb').forEach(function(t){t.classList.toggle('on',t.dataset.c===c)});
+  }
+  document.querySelectorAll('.sw').forEach(function(s){s.onclick=function(){setColor(s.dataset.c,s.dataset.n)}});
+  document.querySelectorAll('.thumb').forEach(function(t){t.onclick=function(){
+    var sw=document.querySelector('.sw[data-c="'+t.dataset.c+'"]'); setColor(t.dataset.c, sw?sw.dataset.n:null);
+  }});
+
+  var q=1, qe=document.getElementById('q');
+  document.getElementById('minus').onclick=function(){q=Math.max(1,q-1);qe.textContent=q};
+  document.getElementById('plus').onclick=function(){q=Math.min(20,q+1);qe.textContent=q};
+
+  var count=0, badge=document.getElementById('cartCount');
+  function add(btn){
+    count+=q; badge.textContent=count;
+    var old=btn.innerHTML; btn.innerHTML='✓ Добавено';
+    setTimeout(function(){btn.innerHTML=old},1400);
+  }
+  document.getElementById('add').onclick=function(){add(this)};
+  document.getElementById('add2').onclick=function(){add(this)};
+
+  document.querySelectorAll('#tabnav button').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('#tabnav button').forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+      b.classList.add('on'); document.getElementById(b.dataset.t).classList.add('on');
+    };
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var KEY='ah_cart_v1';
+  function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function save(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} }
+  function badge(){ var n=0; load().forEach(function(i){n+=i.qty;}); var b=document.getElementById('cartCount'); if(b) b.textContent=n; }
+  function addCurrent(){
+    var sw=document.querySelector('.sw.on');
+    var it={id:'sam-s24-plus-ms',name:'Луксозен калъф с MagSafe',model:'Samsung S24 Plus',
+      color:document.getElementById('colorName').textContent,hex:sw?sw.dataset.c:'#111827',
+      price:10,qty:parseInt(document.getElementById('q').textContent,10)||1,kind:'case'};
+    var a=load(), f=a.filter(function(x){return x.id===it.id&&x.color===it.color;})[0];
+    if(f) f.qty+=it.qty; else a.push(it);
+    save(a); badge();
+  }
+  ['add','add2'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('click',addCurrent); });
+  badge();
+})();
+</script>
+</body>
+</html>

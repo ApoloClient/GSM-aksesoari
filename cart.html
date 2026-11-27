@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Количка – Аксесоар Хъб (концепция)</title>
+<style>
+:root{
+  --blue:#2a5aa8; --blue-d:#1e4585; --blue-l:#eaf1fb;
+  --ink:#0f172a; --muted:#5b6678; --line:#e7ebf2; --bg:#fff; --soft:#f6f8fc;
+  --green:#16a34a; --radius:18px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  --shadow-h:0 2px 4px rgba(15,23,42,.06),0 16px 36px rgba(42,90,168,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+svg{display:block}
+.concept{background:var(--ink);color:#cbd5e1;font-size:12.5px;text-align:center;padding:7px 12px}
+.concept b{color:#fff}
+.announce{background:var(--blue);color:#fff;font-size:13.5px}
+.announce .wrap{display:flex;justify-content:center;align-items:center;height:40px}
+.announce .mid{font-weight:600;display:flex;align-items:center;gap:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.4px}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),#4c82d6);display:grid;place-items:center;box-shadow:0 6px 14px rgba(42,90,168,.35)}
+.logo i svg{width:22px;height:22px}
+.logo span{color:var(--blue)}
+.search{flex:1;max-width:480px;position:relative}
+.search input{width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);padding:0 20px 0 46px;font:inherit;font-size:14.5px;outline:0;transition:.2s}
+.search input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px var(--blue-l)}
+.search svg{position:absolute;left:16px;top:13px;width:20px;height:20px;color:var(--muted)}
+.actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;color:var(--ink);font-weight:600;font-size:14px;transition:.2s}
+.icon-btn:hover{background:var(--blue-l);color:var(--blue)}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;left:28px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.cats{border-top:1px solid var(--line)}
+.cats .wrap{display:flex;gap:6px;height:50px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.cats a{white-space:nowrap;font-size:14px;font-weight:600;color:#334155;padding:8px 14px;border-radius:999px;transition:.2s}
+.cats a:hover{background:var(--blue-l);color:var(--blue)}
+.cats a.on{background:var(--blue);color:#fff}
+.cats a.hot{color:var(--blue)}
+.crumbs{font-size:13.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--blue)}
+.crumbs b{color:var(--ink);font-weight:600}
+.eyebrow{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-1.5px;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.8px;line-height:1.15;margin-top:6px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:14px;font-weight:700;font-size:15.5px;transition:.2s}
+.btn svg{width:20px;height:20px}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(42,90,168,.3)}
+.btn.primary:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.tag{position:absolute;top:14px;left:14px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.green{background:var(--green)}
+.price{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.add{width:44px;height:44px;border-radius:13px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;transition:.2s;flex:none}
+.add:hover{background:var(--blue);color:#fff}
+.add.done{background:var(--green);color:#fff}
+.add svg{width:21px;height:21px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow-h);transform:translateY(-5px);border-color:transparent}
+.card .img{aspect-ratio:1/1.02;background:linear-gradient(160deg,#f6f8fc,#e9eff9);display:grid;place-items:center;position:relative}
+.card .img svg{width:46%;height:auto;filter:drop-shadow(0 14px 14px rgba(15,23,42,.2));transition:.35s}
+.card:hover .img svg{transform:scale(1.07) rotate(-3deg)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body small{color:var(--muted);font-size:12.5px}
+.body h3{font-size:15.5px;line-height:1.3;font-weight:700}
+.body h3 a:hover{color:var(--blue)}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+footer{margin-top:76px;border-top:1px solid var(--line);background:var(--soft)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding:56px 20px 40px}
+.foot p{color:var(--muted);font-size:14px;margin-top:14px;max-width:300px}
+.foot h4{font-size:14px;margin-bottom:14px}
+.foot a{display:block;color:var(--muted);font-size:14px;padding:4px 0}
+.foot a:hover{color:var(--blue)}
+.copy{border-top:1px solid var(--line);text-align:center;color:#94a3b8;font-size:13px;padding:20px}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .head{gap:12px;height:66px}
+  .search{display:none}
+  .icon-btn span{display:none}
+  .logo{font-size:18px}
+  .grid{gap:12px}
+  .body{padding:12px}
+  .body h3{font-size:14px}
+  .price{font-size:17px}
+  .foot{grid-template-columns:1fr}
+}
+
+.page-head{padding:26px 0 6px}
+.page-head h1{margin-top:12px}
+.cart-layout{display:grid;grid-template-columns:1fr 390px;gap:32px;align-items:start;padding-top:24px}
+.ship{background:var(--blue-l);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:14.5px}
+.ship b{font-weight:700}
+.bar{height:8px;border-radius:99px;background:#fff;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#4c82d6);border-radius:99px;transition:width .4s}
+.items{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.row{display:grid;grid-template-columns:92px 1fr auto;gap:18px;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.thumb{width:92px;height:92px;border-radius:16px;background:linear-gradient(160deg,#f6f8fc,#e6edf8);display:grid;place-items:center}
+.thumb svg{width:38%;height:auto;filter:drop-shadow(0 6px 6px rgba(15,23,42,.18))}
+.thumb svg.sq{width:64%}
+.row h3{font-size:15.5px;line-height:1.3}
+.row small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.row .unit{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.rr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.line-total{font-weight:800;font-size:18px;letter-spacing:-.3px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;height:40px;background:#fff}
+.qty button{width:38px;height:100%;background:transparent;font-size:18px;color:var(--muted)}
+.qty button:hover{color:var(--blue)}
+.qty b{min-width:26px;text-align:center;font-size:14.5px}
+.rm{display:flex;gap:6px;align-items:center;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+.rm:hover{color:#e11d48}
+.rm svg{width:16px;height:16px}
+.cart-tools{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;flex-wrap:wrap;gap:10px}
+.cart-tools a,.cart-tools button{color:var(--blue);font-weight:700;background:transparent;font-size:14px}
+.summary{position:sticky;top:104px;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.summary h2{margin:0 0 14px;font-size:22px}
+.sline{display:flex;justify-content:space-between;padding:8px 0;font-size:15px;color:#334155}
+.sline.free b{color:var(--green)}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;font-size:21px;font-weight:800;color:var(--ink)}
+.total small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.summary .btn{width:100%;margin-top:18px;height:56px}
+.summary .btn.ghost{margin-top:10px;height:50px}
+.mini-perks{margin-top:18px;display:grid;gap:10px;font-size:13.5px;color:var(--muted)}
+.mini-perks div{display:flex;gap:10px;align-items:center}
+.mini-perks svg{width:18px;height:18px;color:var(--green);flex:none}
+.empty-cart{text-align:center;padding:64px 20px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty-cart svg{width:56px;height:56px;margin:0 auto 14px;color:#b6c4dc}
+.empty-cart h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+.empty-cart .btn{margin-top:20px}
+.rec{margin-top:64px}
+.rec .grid{margin-top:22px}
+.rec .card .img svg{width:44%}
+.rec .card .img svg.sq{width:52%}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-size:14.5px;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){
+  .cart-layout{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media(max-width:640px){
+  .row{grid-template-columns:72px 1fr;gap:12px}
+  .thumb{width:72px;height:72px}
+  .rr{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <symbol id="case" viewBox="0 0 200 360">
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="var(--c,#2a5aa8)"/>
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="url(#shine)"/>
+    <rect x="26" y="26" width="66" height="88" rx="22" fill="#0b1220" opacity=".88"/>
+    <circle cx="48" cy="50" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="48" cy="90" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="74" cy="70" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="78" cy="38" r="3.5" fill="#fde68a"/>
+    <circle cx="100" cy="218" r="46" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6"/>
+    <rect x="93" y="258" width="14" height="22" rx="7" fill="#fff" fill-opacity=".6"/>
+  </symbol>
+  <symbol id="glass" viewBox="0 0 200 360">
+    <rect x="22" y="14" width="156" height="332" rx="30" fill="#0b1220"/>
+    <rect x="30" y="22" width="140" height="316" rx="24" fill="#16233f"/>
+    <rect x="76" y="34" width="48" height="14" rx="7" fill="#05080f"/>
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="#cfe0fb" fill-opacity=".22" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
+    <path d="M30 330L120 22h30L56 330z" fill="#fff" fill-opacity=".14"/>
+    <path d="M96 330l72-246v34l-44 212z" fill="#fff" fill-opacity=".1"/>
+  </symbol>
+  <symbol id="charger" viewBox="0 0 120 120">
+    <rect x="30" y="14" width="60" height="72" rx="14" fill="#2a5aa8"/>
+    <rect x="30" y="14" width="60" height="72" rx="14" fill="url(#shine)"/>
+    <rect x="44" y="86" width="10" height="18" rx="3" fill="#94a3b8"/>
+    <rect x="66" y="86" width="10" height="18" rx="3" fill="#94a3b8"/>
+    <rect x="48" y="34" width="24" height="12" rx="6" fill="#fff" opacity=".85"/>
+    <path d="M62 52l-8 12h7l-3 10 10-14h-7z" fill="#fff"/>
+  </symbol>
+  <symbol id="phones" viewBox="0 0 120 120">
+    <path d="M24 70V58a36 36 0 0 1 72 0v12" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <rect x="14" y="64" width="24" height="38" rx="12" fill="#2a5aa8"/>
+    <rect x="82" y="64" width="24" height="38" rx="12" fill="#2a5aa8"/>
+    <rect x="14" y="64" width="24" height="38" rx="12" fill="url(#shine)"/>
+    <rect x="82" y="64" width="24" height="38" rx="12" fill="url(#shine)"/>
+  </symbol>
+  <symbol id="sd" viewBox="0 0 120 120">
+    <path d="M34 12h38l18 18v72a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="#1e293b"/>
+    <path d="M34 12h38l18 18v72a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="url(#shine)"/>
+    <rect x="34" y="20" width="6" height="16" rx="2" fill="#fbbf24"/>
+    <rect x="46" y="20" width="6" height="16" rx="2" fill="#fbbf24"/>
+    <rect x="58" y="20" width="6" height="16" rx="2" fill="#fbbf24"/>
+    <rect x="34" y="52" width="42" height="34" rx="8" fill="#2a5aa8"/>
+    <text x="55" y="76" text-anchor="middle" font-family="Arial" font-weight="800" font-size="20" fill="#fff">64</text>
+  </symbol>
+  <symbol id="usb" viewBox="0 0 120 120">
+    <rect x="40" y="10" width="40" height="30" rx="5" fill="#cbd5e1"/>
+    <rect x="50" y="16" width="8" height="8" rx="2" fill="#475569"/>
+    <rect x="64" y="16" width="8" height="8" rx="2" fill="#475569"/>
+    <rect x="34" y="40" width="52" height="68" rx="14" fill="#2a5aa8"/>
+    <rect x="34" y="40" width="52" height="68" rx="14" fill="url(#shine)"/>
+    <circle cx="60" cy="92" r="6" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-.01M18 19a2 2 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 8h11a5 5 0 0 1 0 10H8M4 8l4-4M4 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="concept"><b>Концепция за дизайн</b> · Примерна страница с временно име и илюстративни изображения – не е реален магазин</div>
+<div class="announce"><div class="wrap"><div class="mid"><svg width="18" height="18"><use href="#i-truck"/></svg> Безплатна доставка при поръчка над 35 €</div></div></div>
+<header>
+  <div class="wrap head">
+    <a class="logo" href="home.html"><i><svg><use href="#i-bolt" style="color:#fff"/></svg></i>GSM-cases.com<span>
+    <label class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Търси калъф, протектор, зарядно..."></label>
+    <div class="actions">
+      <a class="icon-btn" href="#"><svg><use href="#i-phone"/></svg><span>0888 000 000</span></a>
+      <a class="icon-btn" href="#"><svg><use href="#i-user"/></svg><span>Вход</span></a>
+      <a class="icon-btn" href="cart.html"><svg><use href="#i-bag"/></svg><b class="badge" id="cartCount">0</b><span>Количка</span></a>
+    </div>
+  </div>
+  <div class="cats"><div class="wrap"><a class="" href="iphone.html">iPhone</a><a class="" href="samsung.html">Samsung</a><a class="" href="xiaomi.html">Xiaomi</a><a class="" href="huawei.html">Huawei</a><a class="" href="honor.html">Honor</a><a class="" href="nokia.html">Nokia</a><a class="" href="motorola.html">Motorola</a><a class="hot" href="servis.html">Сервиз за телефони</a></div></div>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <nav class="crumbs"><a href="home.html">Начало</a>/<b>Количка</b></nav>
+    <h1>Твоята количка</h1>
+  </div>
+
+  <div class="empty-cart" id="emptyCart" hidden>
+    <svg><use href="#i-bag"/></svg>
+    <h3>Количката е празна</h3>
+    <p>Избери марка и модел, за да намериш калъф или протектор.</p>
+    <a class="btn primary" href="home.html">Към магазина <svg><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <div class="cart-layout" id="cartWrap">
+    <div>
+      <div class="ship"><span id="shipTxt"></span><div class="bar"><i id="bar"></i></div></div>
+      <div class="items" id="items"></div>
+      <div class="cart-tools"><a href="home.html">← Продължи пазаруването</a><button id="clear">Изчисти количката</button></div>
+    </div>
+    <aside class="summary">
+      <h2>Обобщение</h2>
+      <div class="sline"><span>Продукти (<span id="cnt">0</span>)</span><b id="sub">0.00 €</b></div>
+      <div class="sline" id="delLine"><span>Доставка</span><b id="del">—</b></div>
+      <div class="sline total"><span>Общо<small id="totNote"></small></span><b id="tot">0.00 €</b></div>
+      <button class="btn primary" id="checkout">Продължи към поръчка <svg><use href="#i-arrow"/></svg></button>
+      <a class="btn ghost" href="home.html">Купи още</a>
+      <div class="mini-perks">
+        <div><svg><use href="#i-truck"/></svg>Безплатна доставка при поръчка над 35 €</div>
+        <div><svg><use href="#i-return"/></svg>Лесно връщане</div>
+        <div><svg><use href="#i-shield"/></svg>Сигурно плащане</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="rec">
+    <div class="eyebrow">Допълни поръчката</div><h2>Често добавяни към калъфите</h2>
+    <div class="grid" id="recGrid"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="home.html"><i><svg><use href="#i-bolt" style="color:#fff"/>GSM-cases.com
+      <p>Аксесоари и сервиз за телефони. Бързо, удобно и на честна цена.</p></div>
+    <div><h4>Марки</h4><a href="iphone.html">iPhone</a><a href="samsung.html">Samsung</a><a href="xiaomi.html">Xiaomi</a><a href="huawei.html">Huawei</a></div>
+    <div><h4>&nbsp;</h4><a href="honor.html">Honor</a><a href="nokia.html">Nokia</a><a href="motorola.html">Motorola</a><a href="servis.html">Сервиз</a><a href="cart.html">Количка</a></div>
+    <div><h4>Контакти</h4><a href="#">0888 000 000</a><a href="#">office@example.com</a><a href="#">Пон–Пет: 9:00–18:00</a></div>
+  </div>
+  <div class="copy">© Концепция за дизайн · Временно име и данни за контакт</div>
+</footer>
+<script>
+
+var CART_KEY='ah_cart_v1', MEM=null;
+var SEED=[
+ {id:'sam-s24-plus-ms',name:'Луксозен калъф с MagSafe',model:'Samsung S24 Plus',color:'Черен',hex:'#111827',price:10,qty:1,kind:'case'},
+ {id:'iphone-17-glass',name:'Стъклен протектор 9H',model:'iPhone 17',color:'',hex:'',price:5,qty:2,kind:'glass'},
+ {id:'xiaomi-redmi-note-14-pro-sil',name:'Силиконов калъф',model:'Xiaomi Redmi Note 14 Pro',color:'Син',hex:'#2a5aa8',price:7,qty:1,kind:'case'}
+];
+function cLoad(seed){
+  try{
+    var s=localStorage.getItem(CART_KEY);
+    if(s===null){
+      if(seed){ localStorage.setItem(CART_KEY,JSON.stringify(SEED)); return SEED.slice(); }
+      return MEM===null?[]:MEM;
+    }
+    var a=JSON.parse(s); return Array.isArray(a)?a:[];
+  }catch(e){ if(MEM===null) MEM=seed?SEED.slice():[]; return MEM; }
+}
+function cSave(a){ MEM=a; try{ localStorage.setItem(CART_KEY,JSON.stringify(a)); }catch(e){} }
+function cCount(a){ return a.reduce(function(n,i){return n+i.qty;},0); }
+function cBadge(){ var b=document.getElementById('cartCount'); if(b) b.textContent=cCount(cLoad(false)); }
+function cAdd(it){
+  var a=cLoad(false);
+  var f=a.filter(function(x){return x.id===it.id&&x.color===it.color;})[0];
+  if(f) f.qty+=it.qty; else a.push(it);
+  cSave(a); cBadge();
+}
+
+(function(){
+  var FREE=35;
+  var REC=[
+    {id:'rec-charger',name:'Бързо зарядно 20W с USB-C',model:'Зарядни устройства',color:'',hex:'',price:11.9,qty:1,kind:'charger',vb:'0 0 120 120'},
+    {id:'rec-phones',name:'Безжични слушалки с кейс',model:'Слушалки',color:'',hex:'',price:19.9,qty:1,kind:'phones',vb:'0 0 120 120'},
+    {id:'rec-sd',name:'microSD карта 64 GB',model:'SD карти',color:'',hex:'',price:9.9,qty:1,kind:'sd',vb:'0 0 120 120'},
+    {id:'rec-usb',name:'USB флашка 32 GB',model:'Флашки',color:'',hex:'',price:6.5,qty:1,kind:'usb',vb:'0 0 120 120'}
+  ];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmt(n){return n.toFixed(2)+' €';}
+  function pic(it){
+    if(it.kind==='case') return '<svg viewBox="0 0 200 360" style="--c:'+esc(it.hex||'#2a5aa8')+'"><use href="#case"/></svg>';
+    if(it.kind==='glass') return '<svg viewBox="0 0 200 360"><use href="#glass"/></svg>';
+    return '<svg class="sq" viewBox="0 0 120 120"><use href="#'+esc(it.kind)+'"/></svg>';
+  }
+  var items=cLoad(true);
+  var list=document.getElementById('items'), wrapEl=document.getElementById('cartWrap'), emptyEl=document.getElementById('emptyCart');
+  function render(){
+    items=cLoad(false);
+    var has=items.length>0;
+    wrapEl.hidden=!has; emptyEl.hidden=has;
+    cBadge();
+    if(!has) return;
+    list.innerHTML=items.map(function(it,i){
+      return '<div class="row"><div class="thumb">'+pic(it)+'</div>'+
+        '<div><h3>'+esc(it.name)+'</h3><small>'+esc(it.model)+(it.color?' · '+esc(it.color):'')+'</small><div class="unit">'+fmt(it.price)+' / бр.</div></div>'+
+        '<div class="rr"><div class="line-total">'+fmt(it.price*it.qty)+'</div>'+
+        '<div class="qty"><button data-a="minus" data-i="'+i+'" aria-label="Намали">−</button><b>'+it.qty+'</b><button data-a="plus" data-i="'+i+'" aria-label="Увеличи">+</button></div>'+
+        '<button class="rm" data-a="rm" data-i="'+i+'"><svg><use href="#i-trash"/></svg>Премахни</button></div></div>';
+    }).join('');
+    var sub=items.reduce(function(s,it){return s+it.price*it.qty;},0);
+    var free=sub>=FREE;
+    document.getElementById('sub').textContent=fmt(sub);
+    var d=document.getElementById('del'), line=document.getElementById('delLine');
+    d.textContent=free?'Безплатна':'Според куриера'; line.classList.toggle('free',free);
+    document.getElementById('tot').textContent=fmt(sub);
+    document.getElementById('totNote').textContent=free?'с безплатна доставка':'без доставка';
+    document.getElementById('bar').style.width=Math.min(100,sub/FREE*100)+'%';
+    document.getElementById('shipTxt').innerHTML=free
+      ? '<b>Браво!</b> Доставката е безплатна за тази поръчка.'
+      : 'Добави още <b>'+fmt(FREE-sub)+'</b> и доставката е безплатна.';
+    document.getElementById('cnt').textContent=cCount(items);
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-a]'); if(!b) return;
+    var i=+b.dataset.i, a=b.dataset.a;
+    if(a==='plus') items[i].qty=Math.min(20,items[i].qty+1);
+    if(a==='minus') items[i].qty=Math.max(1,items[i].qty-1);
+    if(a==='rm') items.splice(i,1);
+    cSave(items); render();
+  });
+  document.getElementById('clear').addEventListener('click',function(){cSave([]);render();});
+  var toast=document.getElementById('toast'), tt;
+  document.getElementById('checkout').addEventListener('click',function(){
+    toast.textContent='Това е концепция – тук се отваря формата за поръчка.'; toast.classList.add('show');
+    clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('show');},2800);
+  });
+  var recGrid=document.getElementById('recGrid');
+  recGrid.innerHTML=REC.map(function(it,i){
+    return '<article class="card"><div class="img">'+pic(it)+'</div><div class="body"><small>'+esc(it.model)+'</small><h3>'+esc(it.name)+'</h3>'+
+      '<div class="price-row"><div class="price">'+fmt(it.price)+'</div><button class="add" data-r="'+i+'" aria-label="Добави"><svg><use href="#i-plus"/></svg></button></div></div></article>';
+  }).join('');
+  recGrid.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-r]'); if(!b) return;
+    var it=REC[+b.dataset.r];
+    cAdd({id:it.id,name:it.name,model:it.model,color:'',hex:'',price:it.price,qty:1,kind:it.kind});
+    render();
+  });
+  render();
+})();
+
+</script>
+</body>
+</html>

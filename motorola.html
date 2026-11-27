@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аксесоари за Motorola – Аксесоар Хъб (концепция)</title>
+<style>
+:root{
+  --blue:#2a5aa8; --blue-d:#1e4585; --blue-l:#eaf1fb;
+  --ink:#0f172a; --muted:#5b6678; --line:#e7ebf2; --bg:#fff; --soft:#f6f8fc;
+  --green:#16a34a; --radius:18px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+  --shadow-h:0 2px 4px rgba(15,23,42,.06),0 16px 36px rgba(42,90,168,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+svg{display:block}
+.concept{background:var(--ink);color:#cbd5e1;font-size:12.5px;text-align:center;padding:7px 12px}
+.concept b{color:#fff}
+.announce{background:var(--blue);color:#fff;font-size:13.5px}
+.announce .wrap{display:flex;justify-content:center;align-items:center;height:40px}
+.announce .mid{font-weight:600;display:flex;align-items:center;gap:8px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.4px}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue),#4c82d6);display:grid;place-items:center;box-shadow:0 6px 14px rgba(42,90,168,.35)}
+.logo i svg{width:22px;height:22px}
+.logo span{color:var(--blue)}
+.search{flex:1;max-width:480px;position:relative}
+.search input{width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);padding:0 20px 0 46px;font:inherit;font-size:14.5px;outline:0;transition:.2s}
+.search input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px var(--blue-l)}
+.search svg{position:absolute;left:16px;top:13px;width:20px;height:20px;color:var(--muted)}
+.actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{position:relative;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;color:var(--ink);font-weight:600;font-size:14px;transition:.2s}
+.icon-btn:hover{background:var(--blue-l);color:var(--blue)}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:4px;left:28px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+.cats{border-top:1px solid var(--line)}
+.cats .wrap{display:flex;gap:6px;height:50px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.cats a{white-space:nowrap;font-size:14px;font-weight:600;color:#334155;padding:8px 14px;border-radius:999px;transition:.2s}
+.cats a:hover{background:var(--blue-l);color:var(--blue)}
+.cats a.on{background:var(--blue);color:#fff}
+.cats a.hot{color:var(--blue)}
+.crumbs{font-size:13.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:var(--blue)}
+.crumbs b{color:var(--ink);font-weight:600}
+.eyebrow{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-1.5px;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.8px;line-height:1.15;margin-top:6px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:14px;font-weight:700;font-size:15.5px;transition:.2s}
+.btn svg{width:20px;height:20px}
+.btn.primary{background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(42,90,168,.3)}
+.btn.primary:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.tag{position:absolute;top:14px;left:14px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.green{background:var(--green)}
+.price{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.add{width:44px;height:44px;border-radius:13px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;transition:.2s;flex:none}
+.add:hover{background:var(--blue);color:#fff}
+.add.done{background:var(--green);color:#fff}
+.add svg{width:21px;height:21px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow-h);transform:translateY(-5px);border-color:transparent}
+.card .img{aspect-ratio:1/1.02;background:linear-gradient(160deg,#f6f8fc,#e9eff9);display:grid;place-items:center;position:relative}
+.card .img svg{width:46%;height:auto;filter:drop-shadow(0 14px 14px rgba(15,23,42,.2));transition:.35s}
+.card:hover .img svg{transform:scale(1.07) rotate(-3deg)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body small{color:var(--muted);font-size:12.5px}
+.body h3{font-size:15.5px;line-height:1.3;font-weight:700}
+.body h3 a:hover{color:var(--blue)}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px}
+footer{margin-top:76px;border-top:1px solid var(--line);background:var(--soft)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding:56px 20px 40px}
+.foot p{color:var(--muted);font-size:14px;margin-top:14px;max-width:300px}
+.foot h4{font-size:14px;margin-bottom:14px}
+.foot a{display:block;color:var(--muted);font-size:14px;padding:4px 0}
+.foot a:hover{color:var(--blue)}
+.copy{border-top:1px solid var(--line);text-align:center;color:#94a3b8;font-size:13px;padding:20px}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .head{gap:12px;height:66px}
+  .search{display:none}
+  .icon-btn span{display:none}
+  .logo{font-size:18px}
+  .grid{gap:12px}
+  .body{padding:12px}
+  .body h3{font-size:14px}
+  .price{font-size:17px}
+  .foot{grid-template-columns:1fr}
+}
+
+.bhero{background:radial-gradient(900px 380px at 92% -30%,var(--blue-l),transparent 60%),linear-gradient(#fff,var(--soft));border-bottom:1px solid var(--line)}
+.bhero .wrap{padding-top:22px;padding-bottom:34px}
+.btop{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:16px 0 26px}
+.btop p{color:var(--muted);font-size:16.5px;max-width:560px;margin-top:10px}
+.bmark{flex:none;min-width:150px;height:96px;padding:0 26px;border-radius:24px;background:linear-gradient(135deg,var(--blue),#4c82d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;letter-spacing:-.5px;box-shadow:0 14px 28px rgba(42,90,168,.28)}
+.bmark small{display:block;font-size:12.5px;font-weight:600;opacity:.8;text-align:center;letter-spacing:0;margin-top:2px}
+.finder{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px 24px}
+.finder-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{padding:9px 18px;border-radius:999px;background:transparent;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.mchip{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;color:#334155;transition:.2s;white-space:nowrap}
+.mchip:hover{border-color:var(--blue);color:var(--blue)}
+.mchip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 18px rgba(42,90,168,.28)}
+.results{padding-top:36px;scroll-margin-top:150px}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.rbar b{font-size:18px;letter-spacing:-.3px}
+.rbar select{height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:14.5px;background:#fff;outline:0}
+.rbar select:focus{border-color:var(--blue)}
+.empty{background:var(--soft);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted)}
+.help{margin-top:56px;background:linear-gradient(120deg,#0f2a54,#1e4585);color:#fff;border-radius:26px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.help h3{font-size:24px;letter-spacing:-.6px}
+.help p{opacity:.8;margin-top:6px}
+.help .btn{background:#fff;color:var(--blue-d)}
+@media(max-width:640px){
+  .btop{flex-direction:column;align-items:flex-start}
+  .bmark{height:72px;min-width:0}
+  .finder{padding:18px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .help{padding:28px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <symbol id="case" viewBox="0 0 200 360">
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="var(--c,#2a5aa8)"/>
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="url(#shine)"/>
+    <rect x="26" y="26" width="66" height="88" rx="22" fill="#0b1220" opacity=".88"/>
+    <circle cx="48" cy="50" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="48" cy="90" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="74" cy="70" r="10" fill="#1f2937" stroke="#475569" stroke-width="3"/>
+    <circle cx="78" cy="38" r="3.5" fill="#fde68a"/>
+    <circle cx="100" cy="218" r="46" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6"/>
+    <rect x="93" y="258" width="14" height="22" rx="7" fill="#fff" fill-opacity=".6"/>
+  </symbol>
+  <symbol id="glass" viewBox="0 0 200 360">
+    <rect x="22" y="14" width="156" height="332" rx="30" fill="#0b1220"/>
+    <rect x="30" y="22" width="140" height="316" rx="24" fill="#16233f"/>
+    <rect x="76" y="34" width="48" height="14" rx="7" fill="#05080f"/>
+    <rect x="8" y="8" width="184" height="344" rx="38" fill="#cfe0fb" fill-opacity=".22" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
+    <path d="M30 330L120 22h30L56 330z" fill="#fff" fill-opacity=".14"/>
+    <path d="M96 330l72-246v34l-44 212z" fill="#fff" fill-opacity=".1"/>
+  </symbol>
+  <symbol id="charger" viewBox="0 0 120 120">
+    <rect x="30" y="14" width="60" height="72" rx="14" fill="#2a5aa8"/>
+    <rect x="30" y="14" width="60" height="72" rx="14" fill="url(#shine)"/>
+    <rect x="44" y="86" width="10" height="18" rx="3" fill="#94a3b8"/>
+    <rect x="66" y="86" width="10" height="18" rx="3" fill="#94a3b8"/>
+    <rect x="48" y="34" width="24" height="12" rx="6" fill="#fff" opacity=".85"/>
+    <path d="M62 52l-8 12h7l-3 10 10-14h-7z" fill="#fff"/>
+  </symbol>
+  <symbol id="phones" viewBox="0 0 120 120">
+    <path d="M24 70V58a36 36 0 0 1 72 0v12" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+    <rect x="14" y="64" width="24" height="38" rx="12" fill="#2a5aa8"/>
+    <rect x="82" y="64" width="24" height="38" rx="12" fill="#2a5aa8"/>
+    <rect x="14" y="64" width="24" height="38" rx="12" fill="url(#shine)"/>
+    <rect x="82" y="64" width="24" height="38" rx="12" fill="url(#shine)"/>
+  </symbol>
+  <symbol id="sd" viewBox="0 0 120 120">
+    <path d="M34 12h38l18 18v72a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="#1e293b"/>
+    <path d="M34 12h38l18 18v72a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="url(#shine)"/>
+    <rect x="34" y="20" width="6" height="16" rx="2" fill="#fbbf24"/>
+    <rect x="46" y="20" width="6" height="16" rx="2" fill="#fbbf24"/>
+    <rect x="58" y="20" width="6" height="16" rx="2" fill="#fbbf24"/>
+    <rect x="34" y="52" width="42" height="34" rx="8" fill="#2a5aa8"/>
+    <text x="55" y="76" text-anchor="middle" font-family="Arial" font-weight="800" font-size="20" fill="#fff">64</text>
+  </symbol>
+  <symbol id="usb" viewBox="0 0 120 120">
+    <rect x="40" y="10" width="40" height="30" rx="5" fill="#cbd5e1"/>
+    <rect x="50" y="16" width="8" height="8" rx="2" fill="#475569"/>
+    <rect x="64" y="16" width="8" height="8" rx="2" fill="#475569"/>
+    <rect x="34" y="40" width="52" height="68" rx="14" fill="#2a5aa8"/>
+    <rect x="34" y="40" width="52" height="68" rx="14" fill="url(#shine)"/>
+    <circle cx="60" cy="92" r="6" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-.01M18 19a2 2 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 8h11a5 5 0 0 1 0 10H8M4 8l4-4M4 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="concept"><b>Концепция за дизайн</b> · Примерна страница с временно име и илюстративни изображения – не е реален магазин</div>
+<div class="announce"><div class="wrap"><div class="mid"><svg width="18" height="18"><use href="#i-truck"/></svg> Безплатна доставка при поръчка над 35 €</div></div></div>
+<header>
+  <div class="wrap head">
+    <a class="logo" href="home.html"><i><svg><use href="#i-bolt" style="color:#fff"/></svg></i>GSM-cases.com<span>
+    <label class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Търси калъф, протектор, зарядно..."></label>
+    <div class="actions">
+      <a class="icon-btn" href="#"><svg><use href="#i-phone"/></svg><span>0888 000 000</span></a>
+      <a class="icon-btn" href="#"><svg><use href="#i-user"/></svg><span>Вход</span></a>
+      <a class="icon-btn" href="cart.html"><svg><use href="#i-bag"/></svg><b class="badge" id="cartCount">0</b><span>Количка</span></a>
+    </div>
+  </div>
+  <div class="cats"><div class="wrap"><a class="" href="iphone.html">iPhone</a><a class="" href="samsung.html">Samsung</a><a class="" href="xiaomi.html">Xiaomi</a><a class="" href="huawei.html">Huawei</a><a class="" href="honor.html">Honor</a><a class="" href="nokia.html">Nokia</a><a class="on" href="motorola.html">Motorola</a><a class="hot" href="servis.html">Сервиз за телефони</a></div></div>
+</header>
+<div class="bhero"><div class="wrap">
+  <nav class="crumbs"><a href="home.html">Начало</a>/<b>Motorola</b></nav>
+  <div class="btop">
+    <div><div class="eyebrow">Марка</div><h1 style="margin-top:8px">Аксесоари за Motorola</h1><p>Калъфи и протектори за Motorola – Moto G, Edge и E серии.</p></div>
+    <div class="bmark"><div>Motorola<small>6 модела</small></div></div>
+  </div>
+  <div class="finder">
+    <div class="finder-head">
+      <div><div class="eyebrow">Намери за твоя телефон</div><h2>Избери модел Motorola</h2></div>
+      <div class="seg" id="kindSeg"><button class="on" data-kind="all">Всичко</button><button data-kind="case">Калъфи</button><button data-kind="glass">Протектори</button></div>
+    </div>
+    <div class="chips" id="chips"><button class="mchip on" data-model="all">Всички модели</button><button class="mchip" data-model="Moto G84">Moto G84</button><button class="mchip" data-model="Moto G54">Moto G54</button><button class="mchip" data-model="Moto G14">Moto G14</button><button class="mchip" data-model="Edge 50 Fusion">Edge 50 Fusion</button><button class="mchip" data-model="Edge 40">Edge 40</button><button class="mchip" data-model="Moto E13">Moto E13</button></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <section class="results" id="results">
+    <div class="rbar">
+      <b id="count"></b>
+      <select id="sort" aria-label="Подреждане"><option value="def">Подреждане: по подразбиране</option><option value="asc">Цена: ниска към висока</option><option value="desc">Цена: висока към ниска</option></select>
+    </div>
+    <div class="grid" id="grid">
+    <article class="card" data-id="motorola-moto-g84-sil" data-name="Силиконов калъф" data-full="Motorola Moto G84" data-model="Moto G84" data-kind="case" data-price="7.00" data-hex="#111827" data-color="Черен">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#111827"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto G84</small><h3><a href="product.html">Силиконов калъф</a></h3><small>Цвят: Черен</small>
+        <div class="price-row"><div class="price">7.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g84-book" data-name="Кожен калъф тип книга" data-full="Motorola Moto G84" data-model="Moto G84" data-kind="case" data-price="9.00" data-hex="#2a5aa8" data-color="Син">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#2a5aa8"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto G84</small><h3><a href="product.html">Кожен калъф тип книга</a></h3><small>Цвят: Син</small>
+        <div class="price-row"><div class="price">9.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g84-glass" data-name="Стъклен протектор 9H" data-full="Motorola Moto G84" data-model="Moto G84" data-kind="glass" data-price="5.00" data-hex="" data-color="">
+      <a class="img" href="product.html"><span class="tag green">Протектор</span><svg viewBox="0 0 200 360"><use href="#glass"/></svg></a>
+      <div class="body"><small>Motorola Moto G84</small><h3><a href="product.html">Стъклен протектор 9H</a></h3><small>Закалено стъкло · лесно залепване</small>
+        <div class="price-row"><div class="price">5.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g54-sil" data-name="Силиконов калъф" data-full="Motorola Moto G54" data-model="Moto G54" data-kind="case" data-price="7.00" data-hex="#2a5aa8" data-color="Син">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#2a5aa8"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto G54</small><h3><a href="product.html">Силиконов калъф</a></h3><small>Цвят: Син</small>
+        <div class="price-row"><div class="price">7.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g54-book" data-name="Кожен калъф тип книга" data-full="Motorola Moto G54" data-model="Moto G54" data-kind="case" data-price="9.00" data-hex="#f4b6c2" data-color="Розов">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#f4b6c2"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto G54</small><h3><a href="product.html">Кожен калъф тип книга</a></h3><small>Цвят: Розов</small>
+        <div class="price-row"><div class="price">9.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g54-glass" data-name="Стъклен протектор 9H" data-full="Motorola Moto G54" data-model="Moto G54" data-kind="glass" data-price="5.00" data-hex="" data-color="">
+      <a class="img" href="product.html"><span class="tag green">Протектор</span><svg viewBox="0 0 200 360"><use href="#glass"/></svg></a>
+      <div class="body"><small>Motorola Moto G54</small><h3><a href="product.html">Стъклен протектор 9H</a></h3><small>Закалено стъкло · лесно залепване</small>
+        <div class="price-row"><div class="price">5.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g14-sil" data-name="Силиконов калъф" data-full="Motorola Moto G14" data-model="Moto G14" data-kind="case" data-price="7.00" data-hex="#f4b6c2" data-color="Розов">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#f4b6c2"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto G14</small><h3><a href="product.html">Силиконов калъф</a></h3><small>Цвят: Розов</small>
+        <div class="price-row"><div class="price">7.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g14-book" data-name="Кожен калъф тип книга" data-full="Motorola Moto G14" data-model="Moto G14" data-kind="case" data-price="9.00" data-hex="#a7c7e7" data-color="Светлосин">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#a7c7e7"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto G14</small><h3><a href="product.html">Кожен калъф тип книга</a></h3><small>Цвят: Светлосин</small>
+        <div class="price-row"><div class="price">9.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-g14-glass" data-name="Стъклен протектор 9H" data-full="Motorola Moto G14" data-model="Moto G14" data-kind="glass" data-price="5.00" data-hex="" data-color="">
+      <a class="img" href="product.html"><span class="tag green">Протектор</span><svg viewBox="0 0 200 360"><use href="#glass"/></svg></a>
+      <div class="body"><small>Motorola Moto G14</small><h3><a href="product.html">Стъклен протектор 9H</a></h3><small>Закалено стъкло · лесно залепване</small>
+        <div class="price-row"><div class="price">5.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-edge-50-fusion-sil" data-name="Силиконов калъф" data-full="Motorola Edge 50 Fusion" data-model="Edge 50 Fusion" data-kind="case" data-price="8.00" data-hex="#a7c7e7" data-color="Светлосин">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#a7c7e7"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Edge 50 Fusion</small><h3><a href="product.html">Силиконов калъф</a></h3><small>Цвят: Светлосин</small>
+        <div class="price-row"><div class="price">8.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-edge-50-fusion-book" data-name="Кожен калъф тип книга" data-full="Motorola Edge 50 Fusion" data-model="Edge 50 Fusion" data-kind="case" data-price="10.00" data-hex="#cfd8e6" data-color="Прозрачен">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#cfd8e6"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Edge 50 Fusion</small><h3><a href="product.html">Кожен калъф тип книга</a></h3><small>Цвят: Прозрачен</small>
+        <div class="price-row"><div class="price">10.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-edge-50-fusion-glass" data-name="Стъклен протектор 9H" data-full="Motorola Edge 50 Fusion" data-model="Edge 50 Fusion" data-kind="glass" data-price="5.50" data-hex="" data-color="">
+      <a class="img" href="product.html"><span class="tag green">Протектор</span><svg viewBox="0 0 200 360"><use href="#glass"/></svg></a>
+      <div class="body"><small>Motorola Edge 50 Fusion</small><h3><a href="product.html">Стъклен протектор 9H</a></h3><small>Закалено стъкло · лесно залепване</small>
+        <div class="price-row"><div class="price">5.50 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-edge-40-sil" data-name="Силиконов калъф" data-full="Motorola Edge 40" data-model="Edge 40" data-kind="case" data-price="8.00" data-hex="#cfd8e6" data-color="Прозрачен">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#cfd8e6"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Edge 40</small><h3><a href="product.html">Силиконов калъф</a></h3><small>Цвят: Прозрачен</small>
+        <div class="price-row"><div class="price">8.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-edge-40-book" data-name="Кожен калъф тип книга" data-full="Motorola Edge 40" data-model="Edge 40" data-kind="case" data-price="10.00" data-hex="#1e3a5f" data-color="Тъмносин">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#1e3a5f"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Edge 40</small><h3><a href="product.html">Кожен калъф тип книга</a></h3><small>Цвят: Тъмносин</small>
+        <div class="price-row"><div class="price">10.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-edge-40-glass" data-name="Стъклен протектор 9H" data-full="Motorola Edge 40" data-model="Edge 40" data-kind="glass" data-price="5.50" data-hex="" data-color="">
+      <a class="img" href="product.html"><span class="tag green">Протектор</span><svg viewBox="0 0 200 360"><use href="#glass"/></svg></a>
+      <div class="body"><small>Motorola Edge 40</small><h3><a href="product.html">Стъклен протектор 9H</a></h3><small>Закалено стъкло · лесно залепване</small>
+        <div class="price-row"><div class="price">5.50 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-e13-sil" data-name="Силиконов калъф" data-full="Motorola Moto E13" data-model="Moto E13" data-kind="case" data-price="7.00" data-hex="#1e3a5f" data-color="Тъмносин">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#1e3a5f"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto E13</small><h3><a href="product.html">Силиконов калъф</a></h3><small>Цвят: Тъмносин</small>
+        <div class="price-row"><div class="price">7.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-e13-book" data-name="Кожен калъф тип книга" data-full="Motorola Moto E13" data-model="Moto E13" data-kind="case" data-price="9.00" data-hex="#0f766e" data-color="Зелен">
+      <a class="img" href="product.html"><svg viewBox="0 0 200 360" style="--c:#0f766e"><use href="#case"/></svg></a>
+      <div class="body"><small>Motorola Moto E13</small><h3><a href="product.html">Кожен калъф тип книга</a></h3><small>Цвят: Зелен</small>
+        <div class="price-row"><div class="price">9.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    <article class="card" data-id="motorola-moto-e13-glass" data-name="Стъклен протектор 9H" data-full="Motorola Moto E13" data-model="Moto E13" data-kind="glass" data-price="5.00" data-hex="" data-color="">
+      <a class="img" href="product.html"><span class="tag green">Протектор</span><svg viewBox="0 0 200 360"><use href="#glass"/></svg></a>
+      <div class="body"><small>Motorola Moto E13</small><h3><a href="product.html">Стъклен протектор 9H</a></h3><small>Закалено стъкло · лесно залепване</small>
+        <div class="price-row"><div class="price">5.00 €</div><button class="add" data-add aria-label="Добави в количката"><svg><use href="#i-plus"/></svg></button></div></div>
+    </article>
+    </div>
+    <div class="empty" id="empty" hidden>Няма продукти за тази комбинация. Опитай друг модел или тип.</div>
+  </section>
+
+  <div class="help">
+    <div><h3>Не намираш модела си?</h3><p>Обади ни се или пиши – ще проверим дали имаме подходящ калъф или протектор.</p></div>
+    <a class="btn" href="#"><svg><use href="#i-phone"/></svg>0888 000 000</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="home.html"><i><svg><use href="#i-bolt" style="color:#fff"/>GSM-cases.com
+      <p>Аксесоари и сервиз за телефони. Бързо, удобно и на честна цена.</p></div>
+    <div><h4>Марки</h4><a href="iphone.html">iPhone</a><a href="samsung.html">Samsung</a><a href="xiaomi.html">Xiaomi</a><a href="huawei.html">Huawei</a></div>
+    <div><h4>&nbsp;</h4><a href="honor.html">Honor</a><a href="nokia.html">Nokia</a><a href="motorola.html">Motorola</a><a href="servis.html">Сервиз</a><a href="cart.html">Количка</a></div>
+    <div><h4>Контакти</h4><a href="#">0888 000 000</a><a href="#">office@example.com</a><a href="#">Пон–Пет: 9:00–18:00</a></div>
+  </div>
+  <div class="copy">© Концепция за дизайн · Временно име и данни за контакт</div>
+</footer>
+<script>
+
+var CART_KEY='ah_cart_v1', MEM=null;
+var SEED=[
+ {id:'sam-s24-plus-ms',name:'Луксозен калъф с MagSafe',model:'Samsung S24 Plus',color:'Черен',hex:'#111827',price:10,qty:1,kind:'case'},
+ {id:'iphone-17-glass',name:'Стъклен протектор 9H',model:'iPhone 17',color:'',hex:'',price:5,qty:2,kind:'glass'},
+ {id:'xiaomi-redmi-note-14-pro-sil',name:'Силиконов калъф',model:'Xiaomi Redmi Note 14 Pro',color:'Син',hex:'#2a5aa8',price:7,qty:1,kind:'case'}
+];
+function cLoad(seed){
+  try{
+    var s=localStorage.getItem(CART_KEY);
+    if(s===null){
+      if(seed){ localStorage.setItem(CART_KEY,JSON.stringify(SEED)); return SEED.slice(); }
+      return MEM===null?[]:MEM;
+    }
+    var a=JSON.parse(s); return Array.isArray(a)?a:[];
+  }catch(e){ if(MEM===null) MEM=seed?SEED.slice():[]; return MEM; }
+}
+function cSave(a){ MEM=a; try{ localStorage.setItem(CART_KEY,JSON.stringify(a)); }catch(e){} }
+function cCount(a){ return a.reduce(function(n,i){return n+i.qty;},0); }
+function cBadge(){ var b=document.getElementById('cartCount'); if(b) b.textContent=cCount(cLoad(false)); }
+function cAdd(it){
+  var a=cLoad(false);
+  var f=a.filter(function(x){return x.id===it.id&&x.color===it.color;})[0];
+  if(f) f.qty+=it.qty; else a.push(it);
+  cSave(a); cBadge();
+}
+
+(function(){
+  var PREFIX='Motorola';
+  var grid=document.getElementById('grid'), countEl=document.getElementById('count'), emptyEl=document.getElementById('empty');
+  var cards=[].slice.call(grid.querySelectorAll('.card'));
+  cards.forEach(function(c,i){c.dataset.i=i;});
+  var st={model:'all',kind:'all',sort:'def'};
+  function apply(){
+    var n=0;
+    cards.forEach(function(c){
+      var ok=(st.model==='all'||c.dataset.model===st.model)&&(st.kind==='all'||c.dataset.kind===st.kind);
+      c.hidden=!ok; if(ok) n++;
+    });
+    cards.slice().sort(function(a,b){
+      if(st.sort==='asc') return (a.dataset.price-b.dataset.price)||(a.dataset.i-b.dataset.i);
+      if(st.sort==='desc') return (b.dataset.price-a.dataset.price)||(a.dataset.i-b.dataset.i);
+      return a.dataset.i-b.dataset.i;
+    }).forEach(function(c){grid.appendChild(c);});
+    var what=st.kind==='case'?'калъфа':(st.kind==='glass'?'протектора':'продукта');
+    if(n===1) what=st.kind==='case'?'калъф':(st.kind==='glass'?'протектор':'продукт');
+    countEl.textContent=n+' '+what+(st.model!=='all'?' за '+PREFIX+' '+st.model:'');
+    emptyEl.hidden=n!==0;
+  }
+  function jump(){ document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'}); }
+  document.getElementById('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.mchip'); if(!b) return;
+    [].forEach.call(document.querySelectorAll('.mchip'),function(x){x.classList.toggle('on',x===b);});
+    st.model=b.dataset.model; apply(); jump();
+  });
+  document.getElementById('kindSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+    st.kind=b.dataset.kind; apply();
+  });
+  document.getElementById('sort').addEventListener('change',function(){st.sort=this.value;apply();});
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-add]'); if(!btn) return;
+    var c=btn.closest('.card');
+    cAdd({id:c.dataset.id,name:c.dataset.name,model:c.dataset.full,color:c.dataset.color,hex:c.dataset.hex,price:parseFloat(c.dataset.price),qty:1,kind:c.dataset.kind});
+    var old=btn.innerHTML; btn.classList.add('done'); btn.innerHTML='<svg><use href="#i-check"/></svg>';
+    setTimeout(function(){btn.classList.remove('done');btn.innerHTML=old;},1200);
+  });
+  cBadge(); apply();
+})();
+
+</script>
+</body>
+</html>
